@@ -1,0 +1,34 @@
+# Git generator — Directories variant
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: git-directories
+  namespace: argocd
+spec:
+  generators:
+    - git:
+        repoURL: git@github.com:ThijsKoot/homeserver.git
+        revision: HEAD
+        directories:
+          - path: apps/*
+  template:
+    metadata:
+      name: '{{path.basename}}'
+    spec:
+      project: default
+      source:
+        repoURL: git@github.com:ThijsKoot/homeserver.git
+        targetRevision: HEAD
+        path: '{{path}}'
+        helm:
+          releaseName: '{{path.basename}}'
+      destination:
+        server: in-cluster
+        namespace: '{{path.basename}}'
+      syncPolicy:
+        syncOptions:
+          - CreateNamespace=true
+        automated:
+          prune: true
+          selfHeal: true
+          # Scans the repo at the target revision and generates one Application per matching directory.

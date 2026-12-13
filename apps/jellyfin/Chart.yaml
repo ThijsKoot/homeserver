@@ -1,0 +1,8 @@
+version: 0.0.1
+name: jellyfin
+apiVersion: v2
+
+dependencies:
+  - name: jellyfin
+    repository: https://jellyfin.github.io/jellyfin-helm
+    version: v3.7.0

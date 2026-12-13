@@ -1,0 +1,8 @@
+version: 0.0.1
+name: navidrome
+apiVersion: v2
+
+dependencies:
+  - name: navidrome
+    repository: oci://oci.trueforge.org/truecharts
+    version: v1.20.4

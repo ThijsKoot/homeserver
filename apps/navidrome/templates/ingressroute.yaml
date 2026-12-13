@@ -1,0 +1,14 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: navidrome-route
+spec:
+  entryPoints:
+    - web
+  routes:
+    # Route /api/users to users service
+    - match: Host(`navidrome.home`)
+      kind: Rule
+      services:
+        - name: navidrome
+          port: 4533

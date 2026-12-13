@@ -1,0 +1,29 @@
+kind: PersistentVolumeClaim
+apiVersion: v1
+metadata:
+  name: movies-pvc
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: smb-csi
+  volumeAttributes:
+    volumeHandle: "{smb-server-address}#{sub-dir-name}#{share-name}"
+    subDir: movies
+---
+kind: PersistentVolumeClaim
+apiVersion: v1
+metadata:
+  name: tv-pvc
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: smb-csi
+  volumeAttributes:
+    volumeHandle: "{smb-server-address}#{sub-dir-name}#{share-name}"
+    subDir: tv

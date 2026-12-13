@@ -1,0 +1,20 @@
+csi-driver-smb:
+  windows:
+    enabled: false
+
+  storageClasses:
+    - name: smb-csi
+      parameters:
+        source: "//thijsworkz/thijspaleis"
+        csi.storage.k8s.io/node-stage-secret-name: smbcreds
+        csi.storage.k8s.io/node-stage-secret-namespace: kube-system
+      reclaimPolicy: Retain
+      volumeBindingMode: Immediate
+      allowVolumeExpansion: true
+      mountOptions:
+        - dir_mode=0777
+        - file_mode=0777
+        - noperm
+        - mfsymlinks
+        - cache=strict
+        - noserverino  # required to prevent data corruption

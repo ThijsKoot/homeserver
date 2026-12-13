@@ -1,0 +1,71 @@
+jellyfin:
+  replicaCount: 1
+
+  securityContext:
+    privileged: true
+    capabilities:
+      add:
+        - "SYS_ADMIN"
+      drop:
+        - "ALL"
+
+  resources:
+    limits:
+      cpu: 2000m
+      memory: 8Gi
+      nvidia.com/gpu: 1
+    requests:
+      cpu: 1000m
+      memory: 2Gi
+
+  jellyfin:
+    enableDLNA: true
+
+  volumes:
+    - name: dri
+      hostPath:
+        path: /dev/dri
+    - name: movies
+      persistentVolumeClaim:
+        claimName: movies-pvc
+    - name: tv
+      persistentVolumeClaim:
+        claimName: tv-pvc
+
+
+  volumeMounts:
+    - name: dri
+      mountPath: /dev/dri
+    - name: movies
+      mountPath: /movies
+    - name: tv
+      mountPath: /tv
+
+  image:
+    pullPolicy: IfNotPresent
+
+  persistence:
+    config:
+      enabled: true
+      size: 5Gi
+      storageClass: ''
+    cache:
+      enabled: true
+    media:
+      enabled: false
+      size: 100Gi
+      storageClass: ''
+
+  ingress:
+    enabled: true
+    className: 'traefik'
+    hosts:
+      - host: jellyfin.home
+        paths:
+          - path: /
+            pathType: Prefix
+
+
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
