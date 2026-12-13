@@ -34,7 +34,7 @@ jellyfin:
     - name: dri
       mountPath: /dev/dri
     - name: smb
-      mountPath: /media
+      mountPath: /smb
 
   image:
     pullPolicy: IfNotPresent
