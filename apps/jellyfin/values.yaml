@@ -25,21 +25,16 @@ jellyfin:
     - name: dri
       hostPath:
         path: /dev/dri
-    - name: movies
+    - name: smb
       persistentVolumeClaim:
-        claimName: movies-pvc
-    - name: tv
-      persistentVolumeClaim:
-        claimName: tv-pvc
+        claimName: smb-pvc
 
 
   volumeMounts:
     - name: dri
       mountPath: /dev/dri
-    - name: movies
-      mountPath: /movies
-    - name: tv
-      mountPath: /tv
+    - name: smb
+      mountPath: /media
 
   image:
     pullPolicy: IfNotPresent

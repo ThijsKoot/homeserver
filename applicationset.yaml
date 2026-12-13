@@ -2,7 +2,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: ApplicationSet
 metadata:
-  name: git-directories
+  name: homeserver-apps
   namespace: argocd
 spec:
   generators:
@@ -23,7 +23,7 @@ spec:
         helm:
           releaseName: '{{path.basename}}'
       destination:
-        server: in-cluster
+        server: https://kubernetes.default.svc
         namespace: '{{path.basename}}'
       syncPolicy:
         syncOptions:
