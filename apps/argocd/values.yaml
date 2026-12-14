@@ -1,5 +1,5 @@
 global:
-  domain: argocd.home
+  domain: argocd
 
 argo-cd:
   ## Argo Configs
@@ -90,3 +90,6 @@ argo-cd:
     ingress:
       # -- Enable an ingress resource for the Argo CD server
       enabled: true
+
+    tls:
+      enabled: false
