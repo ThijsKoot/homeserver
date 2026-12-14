@@ -1,0 +1,104 @@
+global:
+  domain: argocd.home
+
+argo-cd:
+  ## Argo Configs
+  configs:
+    # General Argo CD configuration. Any values you put under `.configs.cm` are passed to argocd-cm ConfigMap.
+    ## Ref: https://github.com/argoproj/argo-cd/blob/master/docs/operator-manual/argocd-cm.yaml
+    cm:
+      # -- Create the argocd-cm configmap for [declarative setup]
+      create: true
+
+      # -- Enable exec feature in Argo UI
+      ## Ref: https://argo-cd.readthedocs.io/en/latest/operator-manual/rbac/#exec-resource
+      exec.enabled: true
+
+      # -- Enable local admin user
+      ## Ref: https://argo-cd.readthedocs.io/en/latest/faq/#how-to-disable-admin-user
+      admin.enabled: true
+
+    # -- Provide one or multiple [external cluster credentials]
+    # @default -- `{}` (See [values.yaml])
+    ## Ref:
+    ## - https://argo-cd.readthedocs.io/en/stable/operator-manual/declarative-setup/#clusters
+    ## - https://argo-cd.readthedocs.io/en/stable/operator-manual/security/#external-cluster-credentials
+    ## - https://argo-cd.readthedocs.io/en/stable/user-guide/projects/#project-scoped-repositories-and-clusters
+    clusterCredentials:
+      default:
+        server: https://127.0.0.1:6443
+        labels: {}
+        annotations: {}
+        config:
+          tlsClientConfig:
+            insecure: false
+            caData: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJkekNDQVIyZ0F3SUJBZ0lCQURBS0JnZ3Foa2pPUFFRREFqQWpNU0V3SHdZRFZRUUREQmhyTTNNdGMyVnkKZG1WeUxXTmhRREUzT1Rjd09EZ3dOVEV3SGhjTk1qWXhNakV5TVRRd056TXhXaGNOTXpZeE1qQTVNVFF3TnpNeApXakFqTVNFd0h3WURWUVFEREJock0zTXRjMlZ5ZG1WeUxXTmhRREUzT1Rjd09EZ3dOVEV3V1RBVEJnY3Foa2pPClBRSUJCZ2dxaGtqT1BRTUJCd05DQUFUMGFGaDlCVGlwMlRRNFc1RlR4SnE2ZVN0cEViR1Q4V1VYN3I1dGhqK2wKY1VFeHc0a0VGWnJBTGVSdFFhYm9mcFBZNW5SMlYybmZ0cHFUaTd5ZFpRWGFvMEl3UURBT0JnTlZIUThCQWY4RQpCQU1DQXFRd0R3WURWUjBUQVFIL0JBVXdBd0VCL3pBZEJnTlZIUTRFRmdRVTVoQmFxRkZtZUExWWU2QW9neGtLCm1SZS9ic013Q2dZSUtvWkl6ajBFQXdJRFNBQXdSUUloQU95YmxsS2RFVU9kOWxVMkhPc2JaK2V4THZ6WVdpbkUKNHljNllMbVNwSUtYQWlCY2M5dm9tM0crMmFUZUpRK1dMcXU1UVlxRjdtQ0RRbXA1UTBDQ0hUckZyUT09Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K
+            certData: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJrRENDQVRlZ0F3SUJBZ0lJREgxLzdYSSsvdlF3Q2dZSUtvWkl6ajBFQXdJd0l6RWhNQjhHQTFVRUF3d1kKYXpOekxXTnNhV1Z1ZEMxallVQXhOemszTURnNE1EVXhNQjRYRFRJMk1USXhNakUwTURjek1Wb1hEVEkzTVRJeApNakUwTURjek1Wb3dNREVYTUJVR0ExVUVDaE1PYzNsemRHVnRPbTFoYzNSbGNuTXhGVEFUQmdOVkJBTVRESE41CmMzUmxiVHBoWkcxcGJqQlpNQk1HQnlxR1NNNDlBZ0VHQ0NxR1NNNDlBd0VIQTBJQUJKb01BdytQdER5ZUJra2gKN0prT3NQeGtCNjhYODY5V0V3MFBjTjFtUHcxLzlVc0ZZTzVmYnBnRmlIckdVekdjZit2VVlucjZsTk9OdmQydQpUYlFlYVVHalNEQkdNQTRHQTFVZER3RUIvd1FFQXdJRm9EQVRCZ05WSFNVRUREQUtCZ2dyQmdFRkJRY0RBakFmCkJnTlZIU01FR0RBV2dCVEM5SUppZ1hCVngrdVorVlpDSDZmL0RicURvekFLQmdncWhrak9QUVFEQWdOSEFEQkUKQWlCVTVBR1diTDRqYWl6eGhDMzZKcUp1MUVrTk1qb2hZbTB4aTQ4STV6OHB4Z0lnVDd3aDBTODdMU1grZWYvYgpPTDlScjJhZTRpWnVhZDRPblViS1ZwYnZ0TlU9Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0KLS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJkekNDQVIyZ0F3SUJBZ0lCQURBS0JnZ3Foa2pPUFFRREFqQWpNU0V3SHdZRFZRUUREQmhyTTNNdFkyeHAKWlc1MExXTmhRREUzT1Rjd09EZ3dOVEV3SGhjTk1qWXhNakV5TVRRd056TXhXaGNOTXpZeE1qQTVNVFF3TnpNeApXakFqTVNFd0h3WURWUVFEREJock0zTXRZMnhwWlc1MExXTmhRREUzT1Rjd09EZ3dOVEV3V1RBVEJnY3Foa2pPClBRSUJCZ2dxaGtqT1BRTUJCd05DQUFSYnJaR2dmNUY2dDZMUk8xWlVMdUY2M21xNHBoeG15QWVNTHdCT1h4Zk8KMXF3NFFXYUVYTnJxQi95cTJJWWlZR1dKeDk3ODVWZlZlZUJtKy9TaXlsWWFvMEl3UURBT0JnTlZIUThCQWY4RQpCQU1DQXFRd0R3WURWUjBUQVFIL0JBVXdBd0VCL3pBZEJnTlZIUTRFRmdRVXd2U0NZb0Z3VmNmcm1mbFdRaCtuCi93MjZnNk13Q2dZSUtvWkl6ajBFQXdJRFNBQXdSUUloQUt6WGtuZ3FhaG1BMjgxc3NoWjEyWThIZnFlUCtLN3oKbzRCMmpVcFhHOC9QQWlBbGlhTjk3cUJKQ1ZzL0dFTDgyRWpCWHFUd2t3aktXSXJ1ZjhzTUdtcEV2QT09Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K
+            keyData: LS0tLS1CRUdJTiBFQyBQUklWQVRFIEtFWS0tLS0tCk1IY0NBUUVFSUV3WXU4Nk0vTDE4OG9KYkQyRlpkR056RkQyQlAyeGZVZk9HbWVnRW5VSWJvQW9HQ0NxR1NNNDkKQXdFSG9VUURRZ0FFbWd3REQ0KzBQSjRHU1NIc21RNncvR1FIcnhmenIxWVREUTl3M1dZL0RYLzFTd1ZnN2w5dQptQVdJZXNaVE1aeC82OVJpZXZxVTA0MjkzYTVOdEI1cFFRPT0KLS0tLS1FTkQgRUMgUFJJVkFURSBLRVktLS0tLQo=
+
+    # -- Repository credentials to be used as Templates for other repos
+    ## Creates a secret for each key/value specified below to create repository credentials
+    credentialTemplates:
+      ssh-creds:
+       url: git@github.com:ThijsKoot
+       sshPrivateKey: |
+        -----BEGIN OPENSSH PRIVATE KEY-----
+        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
+        -----END OPENSSH PRIVATE KEY-----
+
+    # -- Repositories list to be used by applications
+    ## Creates a secret for each key/value specified below to create repositories
+    ## Note: the last example in the list would use a repository credential template, configured under "configs.credentialTemplates".
+    repositories:
+      homeserver:
+        url: git@github.com:ThijsKoot/homeserver.git
+
+  ## Dex
+  dex:
+    # -- Enable dex
+    enabled: false
+
+  ## Server
+  server:
+    # -- Enable Argo CD server. Set to `false` for an Argo CD Core installation (see [Argo CD Core](#argo-cd-core))
+    enabled: true
+
+    # Argo CD server ingress configuration
+    ingress:
+      # -- Enable an ingress resource for the Argo CD server
+      enabled: true
