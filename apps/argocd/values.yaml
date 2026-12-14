@@ -1,5 +1,5 @@
 global:
-  domain: argocd.home
+  domain: argocd.home.local
 
 argo-cd:
   ## Argo Configs
@@ -9,21 +9,9 @@ argo-cd:
     cm:
       # -- Create the argocd-cm configmap for [declarative setup]
       create: true
-
-      # -- Enable exec feature in Argo UI
-      ## Ref: https://argo-cd.readthedocs.io/en/latest/operator-manual/rbac/#exec-resource
       exec.enabled: true
-
-      # -- Enable local admin user
-      ## Ref: https://argo-cd.readthedocs.io/en/latest/faq/#how-to-disable-admin-user
       admin.enabled: true
 
-    # -- Provide one or multiple [external cluster credentials]
-    # @default -- `{}` (See [values.yaml])
-    ## Ref:
-    ## - https://argo-cd.readthedocs.io/en/stable/operator-manual/declarative-setup/#clusters
-    ## - https://argo-cd.readthedocs.io/en/stable/operator-manual/security/#external-cluster-credentials
-    ## - https://argo-cd.readthedocs.io/en/stable/user-guide/projects/#project-scoped-repositories-and-clusters
     clusterCredentials:
       default:
         server: https://127.0.0.1:6443
