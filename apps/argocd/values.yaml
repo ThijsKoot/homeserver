@@ -1,5 +1,5 @@
 global:
-  domain: argocd
+  domain: argocd.home
 
 argo-cd:
   ## Argo Configs
