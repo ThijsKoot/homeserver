@@ -89,10 +89,7 @@ argo-cd:
     # Argo CD server ingress configuration
     ingress:
       # -- Enable an ingress resource for the Argo CD server
-      enabled: true
-      annotations:
-        traefik.ingress.kubernetes.io/router.entrypoints: web
-        traefik.ingress.kubernetes.io/router.tls: false
+      enabled: false
       tls: false
     tls:
       enabled: false
