@@ -5,6 +5,7 @@ metadata:
 spec:
   entryPoints:
     - web
+    - websecure
   routes:
     # Route /api/users to users service
     - match: Host(`navidrome.home`)

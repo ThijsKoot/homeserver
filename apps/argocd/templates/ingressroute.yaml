@@ -1,0 +1,30 @@
+kind: ServersTransport
+metadata:
+  name: "{{ .Release.Name }}-transport"
+  namespace: {{ .Release.Namespace }}
+spec:
+  serverName: "{{ .Release.Name}}.home"
+  insecureSkipVerify: true
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: "{{ .Release.Name }}-server"
+  namespace: "{{ .Release.Name }}"
+spec:
+  entryPoints:
+    - web
+    - websecure
+  routes:
+    - match: Host(`{{ .Release.Name }}.home`)
+      kind: Rule
+      services:
+        - name: "{{ .Release.Name }}-server"
+          port: 80
+          scheme: http
+          serversTransport: "{{ .Release.Name }}-transport"
+        - name: "{{ .Release.Name }}-server"
+          port: 443
+          scheme: https
+          serversTransport: "{{ .Release.Name }}-transport"
+# ntain any IP SANs"
