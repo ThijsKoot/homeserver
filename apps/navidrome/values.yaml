@@ -23,5 +23,17 @@ navidrome:
     music:
       enabled: true
       type: pvc
-      existingClaim: smb-pvc
+      size: 100Gi
+      accessModes: ReadWriteMany
+      static:
+        mode: smb
+        server: thijsworkz
+        share: thijspaleis
+        user: "thijs"
+        password: "neenee"
+      mountOptions:
+        - key: dir_mode
+          value: "0777"
+        - key: file_mode
+          value: "0777"
       mountPath: /music
