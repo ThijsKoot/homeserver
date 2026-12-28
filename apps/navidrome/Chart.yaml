@@ -5,4 +5,4 @@ apiVersion: v2
 dependencies:
   - name: navidrome
     repository: oci://oci.trueforge.org/truecharts
-    version: v25.5.0
+    version: 25.5.0
