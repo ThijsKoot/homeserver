@@ -22,4 +22,6 @@ navidrome:
       mountPath: /data
     music:
       enabled: true
+      type: pvc
+      existingClaim: smb-pvc
       mountPath: /music
