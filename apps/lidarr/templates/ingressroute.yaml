@@ -1,0 +1,15 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: "{{ .Release.Name }}-route"
+spec:
+  entryPoints:
+    - web
+    - websecure
+  routes:
+    # Route /api/users to users service
+    - match: Host(`{{ .Release.Name }}.home`)
+      kind: Rule
+      services:
+        - name: {{ .Release.Name }}
+          port: 8686

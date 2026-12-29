@@ -1,0 +1,8 @@
+version: 0.0.1
+name: lidarr
+apiVersion: v2
+
+dependencies:
+  - name: lidarr
+    repository: https://k8s-home-lab.github.io/helm-charts
+    version: 15.5.0

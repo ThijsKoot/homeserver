@@ -1,0 +1,21 @@
+lidarr:
+  env:
+    TZ: Europe/Amsterdam
+
+  persistence:
+    media:
+      enabled: true
+      mountPath: /media
+
+      # -- Sets the persistence type
+      # Valid options are pvc, emptyDir, hostPath, secret, configMap or custom
+      type: pvc
+
+      # -- Specify if the volume should be mounted read-only.
+      readOnly: false
+
+      # -- If you want to reuse an existing claim, the name of the existing PVC can be passed here.
+      existingClaim: smb-pvc  # your-claim
+
+      # -- Used in conjunction with `existingClaim`. Specifies a sub-path inside the referenced volume instead of its root
+      subPath: "/music"  # some-subpath
