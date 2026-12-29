@@ -18,4 +18,4 @@ lidarr:
       existingClaim: smb-pvc  # your-claim
 
       # -- Used in conjunction with `existingClaim`. Specifies a sub-path inside the referenced volume instead of its root
-      subPath: "/music"  # some-subpath
+      subPath: "music"  # some-subpath
